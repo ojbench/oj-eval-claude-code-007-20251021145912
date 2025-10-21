@@ -75,14 +75,152 @@ public:
 
 
 /*
- * The remainder of this file must consists of subclass
- * definitions for the individual statement forms.  Each of
- * those subclasses must define a constructor that parses a
- * statement from a scanner and a method called execute,
- * which executes that statement.  If the private data for
- * a subclass includes data allocated on the heap (such as
- * an Expression object), the class implementation must also
- * specify its own destructor method to free that memory.
+ * Subclass: RemStatement
+ * ----------------------
+ * Represents a REM statement (comment).
  */
+class RemStatement : public Statement {
+public:
+    RemStatement(std::string comment);
+    virtual ~RemStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+private:
+    std::string comment;
+};
+
+/*
+ * Subclass: LetStatement
+ * ----------------------
+ * Represents a LET statement (variable assignment).
+ */
+class LetStatement : public Statement {
+public:
+    LetStatement(std::string var, Expression *exp);
+    virtual ~LetStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+private:
+    std::string var;
+    Expression *exp;
+};
+
+/*
+ * Subclass: PrintStatement
+ * ------------------------
+ * Represents a PRINT statement.
+ */
+class PrintStatement : public Statement {
+public:
+    PrintStatement(Expression *exp);
+    virtual ~PrintStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+private:
+    Expression *exp;
+};
+
+/*
+ * Subclass: InputStatement
+ * ------------------------
+ * Represents an INPUT statement.
+ */
+class InputStatement : public Statement {
+public:
+    InputStatement(std::string var);
+    virtual ~InputStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+private:
+    std::string var;
+};
+
+/*
+ * Subclass: EndStatement
+ * ---------------------
+ * Represents an END statement.
+ */
+class EndStatement : public Statement {
+public:
+    EndStatement();
+    virtual ~EndStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+};
+
+/*
+ * Subclass: GotoStatement
+ * ----------------------
+ * Represents a GOTO statement.
+ */
+class GotoStatement : public Statement {
+public:
+    GotoStatement(int lineNumber);
+    virtual ~GotoStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+    int getLineNumber() { return lineNumber; }
+private:
+    int lineNumber;
+};
+
+/*
+ * Subclass: IfStatement
+ * ---------------------
+ * Represents an IF-THEN statement.
+ */
+class IfStatement : public Statement {
+public:
+    IfStatement(Expression *exp1, std::string op, Expression *exp2, int lineNumber);
+    virtual ~IfStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+    int getLineNumber() { return lineNumber; }
+private:
+    Expression *exp1, *exp2;
+    std::string op;
+    int lineNumber;
+};
+
+/*
+ * Subclass: RunStatement
+ * ----------------------
+ * Represents a RUN command.
+ */
+class RunStatement : public Statement {
+public:
+    RunStatement();
+    virtual ~RunStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+};
+
+/*
+ * Subclass: ListStatement
+ * -----------------------
+ * Represents a LIST command.
+ */
+class ListStatement : public Statement {
+public:
+    ListStatement();
+    virtual ~ListStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+};
+
+/*
+ * Subclass: ClearStatement
+ * ------------------------
+ * Represents a CLEAR command.
+ */
+class ClearStatement : public Statement {
+public:
+    ClearStatement();
+    virtual ~ClearStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+};
+
+/*
+ * Subclass: QuitStatement
+ * -----------------------
+ * Represents a QUIT command.
+ */
+class QuitStatement : public Statement {
+public:
+    QuitStatement();
+    virtual ~QuitStatement();
+    virtual void execute(EvalState &state, Program &program) override;
+};
 
 #endif

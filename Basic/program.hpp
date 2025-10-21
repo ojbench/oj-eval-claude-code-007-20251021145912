@@ -145,8 +145,10 @@ public:
 
 private:
 
-    // Fill this in with whatever types and instance variables you need
-    //todo
+    // Data structures to store program lines and parsed statements
+    std::map<int, std::string> sourceLines;
+    std::map<int, Statement*> parsedStatements;
+    std::set<int> lineNumbers;
 };
 
 #endif
